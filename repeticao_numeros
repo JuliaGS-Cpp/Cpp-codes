@@ -1,0 +1,24 @@
+#include <iostream>
+
+int main () {
+	
+	int num, quant;
+	
+	cout << "Insira um numero:" << \n;
+	cin >> num;
+	
+	cout << "Insira um numero:" << \n;
+	cin >> quant;
+	
+	if (quant>0){
+	
+	for (int i=0; i<quant; i++){
+		cout << "num";
+			
+		}
+	}
+	else {
+		cout << "valor incompativel";
+	}
+	return 0;
+}
