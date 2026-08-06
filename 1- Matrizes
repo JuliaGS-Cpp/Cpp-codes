@@ -1,0 +1,38 @@
+#include <iostream>
+using namespace std;
+
+int main () {
+	
+	int L, C, P, cont=0;
+	
+	cin>>L>>C;
+	
+	int pokemon[L][C];
+	
+	for (int i=0; i<L; i++){
+		for (int j=0; j<C; j++){
+			cin>>pokemon[i][j];
+		}
+	}
+	
+	cin>>P;
+	
+	if (P==0){
+		cout<<"Ash pegou "<<cont << " pokemon";
+		return 0;
+	}
+	else{
+	
+		for(int i=0; i<L; i++){
+			for (int j=0; j<C; j++){
+				if (pokemon[i][j]== P){
+					cont++;
+					}
+			
+		}
+	}
+}
+	cout<<"Ash pegou "<< cont << " pokemon";
+	
+	return 0;
+}
