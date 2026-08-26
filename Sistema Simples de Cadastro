@@ -1,0 +1,129 @@
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+void adicionar(vector<string>& nomeCadastro) {
+
+    string nome;
+
+    cout << "ADICIONAR NOMES" << endl;
+    cout << "Insira o nome (para parar digite M para voltar ao menu)" << endl;
+
+    cin.ignore();
+
+    while (true) {
+
+        getline(cin, nome);
+
+        if (nome == "M" || nome == "m") {
+            break;
+        }
+        else if (!nome.empty()) {
+            nomeCadastro.push_back(nome);
+            cout << "Nome cadastrado com sucesso!\n";
+        }
+        else {
+            cout << "O nome nao pode estar vazio!\n";
+        }
+    }
+}
+
+void remover (vector <string> &nomeCadastro){
+    int indice;
+    char num;
+
+    cout << "REMOVER NOME"<< endl;
+    cout << "Digite 1 para remover o ultimo nome cadastrado ou 2 para remover um nome especifico"<< endl;
+    cout << "Digite M para voltar ao menu" << endl;
+    
+
+    while (true) {
+
+        cin >> num;
+        if (num == '1'){
+            if (nomeCadastro.empty() != 0){
+                nomeCadastro.pop_back();
+                cout << "Ultimo nome cadastrado removido com sucesso!";
+            }
+        }
+        else {
+            cout << "nao existe nomes cadastrados";
+        }
+    
+        if (num == '2'){
+            cout << "Indique a posicao do nome a ser apagado";
+            cin >> indice;
+
+            nomeCadastro.erase(nomeCadastro.begin() + indice);
+
+            cout <<"Nome cadastrado apagado com sucesso!";
+        }
+
+        if (num == 'M' || num== 'm') {
+            break;
+        }
+
+    }
+
+
+}
+
+void mostrarNomes (vector <string> &nomeCadastro){
+    char menu;
+
+    cout << "Digite M para voltar ao menu inicial" << endl;
+    while (true) {
+        if (nomeCadastro.empty()) {
+            cout << "Nao existem nomes cadastrados.\n";
+            return;
+        }
+        else {
+            cout << "Nomes cadastrados" << endl;
+
+            for (size_t i = 0; i < nomeCadastro.size(); i++){
+                cout<< i << "-" << nomeCadastro.at(i)<< endl;
+            }
+        }
+        cin >> menu;
+
+        if (menu == 'M' || menu == 'm'){
+            break;
+        }
+    }
+
+}
+
+
+int main () {
+    int opcoes;
+    vector <string> nomeCadastro;
+
+    while (true){
+    cout << "SISTEMA DE CADASTRO 1.0" << endl;
+    cout << "Digite uma opcao" << endl;
+    cout << "1. Adicionar" << endl;
+    cout << "2. Remover" << endl;
+    cout << "3. Mostrar nomes cadastrados" << endl;
+    cout << "0. Sair" << endl;
+    cin >>opcoes;
+
+    if (opcoes == 1){
+        adicionar (nomeCadastro);
+    }
+
+    else if (opcoes == 2){
+        remover (nomeCadastro);
+    }
+
+    else if (opcoes == 3){
+       mostrarNomes (nomeCadastro);
+    }
+
+    else if (opcoes == 0){
+       break;
+    }
+
+}
+    return 0;
+}
