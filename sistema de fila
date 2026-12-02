@@ -1,0 +1,35 @@
+#include <iostream>
+#include <queue>
+#include <utility>
+#include <string>
+using namespace std;
+
+int main () {
+    pair <string, int> pessoa;
+    queue <pair<string, int>> fila;
+    int N;
+
+    cin >> N;
+
+    for (int i = 0; i < N; i++) {
+        cin >> pessoa.first >> pessoa.second;
+        fila.push(pessoa);
+    }
+
+   while (!fila.empty()) {
+        pessoa = fila.front();
+
+        cout << pessoa.first << endl;
+
+        pessoa.second--;
+
+        fila.pop();
+
+        if (pessoa.second > 0) {
+            fila.push(pessoa);
+        }
+    }
+
+    return 0;
+
+}
